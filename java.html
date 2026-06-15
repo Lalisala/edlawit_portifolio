@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-commerce Landing Page</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<style>
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f4f4f4;
+}
+
+
+header {
+    background-color: #fff;
+    border-bottom: 1px solid #ddd;
+    padding: 15px 0;
+}
+
+.nav-container {
+    width: 90%;
+    margin: 0 auto;
+}
+
+.nav-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #333;
+}
+
+.search-bar {
+    display: flex;
+    flex: 0.6;
+    background: #eee;
+    border-radius: 25px;
+    padding: 5px 15px;
+    border: 2px solid #333;
+}
+
+.search-bar input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 8px;
+    outline: none;
+}
+
+.search-bar button {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.user-menu {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.menu-item {
+    cursor: pointer;
+    font-size: 14px;
+}
+
+
+.nav-bottom {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.all-categories {
+    background: #f0f0f0;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #666;
+    font-weight: 500;
+}
+
+.nav-links a.active {
+    color: #ff4747;
+}
+
+/* Content Styling */
+main {
+    width: 90%;
+    margin: 30px auto;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 30px;
+}
+
+.deals-container {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    display: flex;
+    gap: 20px;
+}
+
+
+.promo-card {
+    flex: 0.25;
+    padding: 20px;
+    border-right: 1px solid #eee;
+    text-align: center;
+}
+
+.promo-card h3 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.timer {
+    color: #ff4747;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.shop-now {
+    background: #222;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+
+.product-grid {
+    flex: 0.75;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.product-card {
+    position: relative;
+    padding: 10px;
+    transition: transform 0.2s;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+}
+
+.product-card img {
+    width: 100%;
+    border-radius: 8px;
+}
+
+.discount {
+    background: #ff4747;
+    color: white;
+    width: fit-content;
+    padding: 2px 6px;
+    font-size: 12px;
+    margin: 10px 0;
+}
+
+.product-name {
+    font-size: 13px;
+    color: #555;
+    margin-bottom: 5px;
+}
+
+.price {
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.old-price {
+    text-decoration: line-through;
+    font-size: 12px;
+    color: #999;
+}
+.sidebar-menu {
+    position: fixed; 
+    right: 20px;     
+    top: 50%;        
+    transform: translateY(-50%); 
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px; 
+    display: flex;
+    flex-direction: column; 
+    padding: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1); 
+    z-index: 1000; 
+}
+
+.menu-icon {
+    padding: 15px 10px;
+    font-size: 20px;
+    color: #333;
+    cursor: pointer;
+    text-align: center;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+
+.menu-icon:last-child {
+    border-bottom: none;
+}
+
+
+.menu-icon:hover {
+    color: #ff4747;
+}
+.main-footer {
+    background-color: #fff;
+    border-top: 1px solid #ddd;
+    padding-top: 40px;
+    color: #333;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.footer-container {
+    width: 90%;
+    margin: 0 auto;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    padding-bottom: 40px;
+}
+
+.f-col {
+    flex: 1;
+}
+
+.f-col h4 {
+    font-size: 16px;
+    margin-bottom: 15px;
+    color: #000;
+}
+
+.f-col ul {
+    list-style: none;
+}
+
+.f-col ul li {
+    margin-bottom: 8px;
+}
+
+.f-col ul li a {
+    text-decoration: none;
+    color: #666;
+}
+
+.f-col ul li a:hover {
+    text-decoration: underline;
+}
+
+.highlight {
+    color: #f60; 
+}
+
+.mt-20 {
+    margin-top: 25px;
+}
+
+
+.footer-bottom {
+    background-color: #222;
+    color: #fff;
+    padding: 15px 0;
+    font-size: 11px;
+    text-align: center;
+}
+
+.footer-bottom p {
+    opacity: 0.8;
+}
+
+
+@media (max-width: 768px) {
+    .footer-links {
+        flex-direction: column;
+        gap: 20px;
+    }
+}
+@media (max-width: 480px) {
+    .product-grid {
+        grid-template-columns: 1fr; 
+    }
+
+    .section-title {
+        font-size: 24px;
+    }
+}
+</style>
+<body>
+
+   
+    <header>
+        <div class="nav-container">
+            <div class="nav-top">
+                <div class="logo">AliExpress</div>
+                <div class="search-bar">
+                    <input type="text" placeholder="Search for items...">
+                    <button><i class="fa-solid fa-magnifying-glass"></i></button>
+                </div>
+                <div class="user-menu">
+                    <div class="menu-item"><i class="fa-solid fa-qrcode"></i></div>
+                          <div class="language-flag">🇪🇹</div>
+                    <div class="menu-item"><i class="fa-regular fa-user"></i> <span>Account</span></div>
+                    <div class="menu-item cart"><i class="fa-solid fa-cart-shopping"></i><span>0</span></div>
+                </div>
+            </div>
+            
+            <nav class="nav-bottom">
+                <div class="all-categories"><i class="fa-solid fa-bars"></i> All Categories</div>
+                <ul class="nav-links">
+                    <li><a href="#" class="active">Choice</a></li>
+                    <li><a href="#">SuperDeals</a></li>
+                    <li><a href="#">AliExpress Business</a></li>
+                    <li><a href="#">Automotive</a></li>
+                    <li><a href="#">Appliances</a></li>
+                    <li><a href="#">More <i class="fa-solid fa-chevron-down"></i></a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <h2 class="section-title">Today's deals</h2>
+        
+        <div class="deals-container">
+          
+            <div class="promo-card">
+                <h3>SuperDeals</h3>
+                <p class="timer"><i class="fa-regular fa-clock"></i> Ends in: 13:31:51</p>
+                <button class="shop-now">Shop now</button>
+            </div>
+
+        
+            <div class="product-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/150" alt="Product">
+                    <div class="discount">-73%</div>
+                    <p class="product-name">[ New EU Quality ] 1CT Small Size...</p>
+                    <p class="price">ETB174.45</p>
+                    <p class="old-price">ETB669.60</p>
+                </div>
+
+                
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/150" alt="Product">
+                    <div class="discount">-42%</div>
+                    <p class="product-name">Lagos Hairline Wig 13x4 Invisible...</p>
+                    <p class="price">ETB16,430.26</p>
+                    <p class="old-price">ETB28,558.68</p>
+                </div>
+
+             
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/150" alt="Product">
+                    <div class="discount">-58%</div>
+                    <p class="product-name">40cm Real Fox Tail Keychain...</p>
+                    <p class="price">ETB1,370.58</p>
+                    <p class="old-price">ETB3,263.29</p>
+                </div>
+
+             
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/150" alt="Product">
+                    <div class="discount">-54%</div>
+                    <p class="product-name">Medieval Renaissance Cloak...</p>
+                    <p class="price">ETB1,334.32</p>
+                    <p class="old-price">ETB2,900.70</p>
+                </div>
+            </div>
+        </div>
+    </main>
+<div class="sidebar-menu">
+    <div class="menu-icon"><i class="fas fa-shopping-cart"></i></div>
+    <div class="menu-icon"><i class="fas fa-comment-dots"></i></div>
+    <div class="menu-icon"><i class="fas fa-ticket-alt"></i></div>
+    <div class="menu-icon"><i class="fas fa-pencil-alt"></i></div>
+    <div class="menu-icon"><i class="fas fa-arrow-up"></i></div>
+</div>
+<footer class="main-footer">
+    <div class="footer-container">
+       
+        <div class="footer-links">
+           
+            <div class="f-col">
+                <h4>Collaborate with us</h4>
+                <ul>
+                    <li><a href="#">Partnerships</a></li>
+                    <li><a href="#">Affiliate program</a></li>
+                    <li><a href="#">DS Center</a></li>
+                    <li><a href="#">Seller Log In</a></li>
+                    <li><a href="#">Non-Chinese Seller Registration</a></li>
+                    <li><a href="#">Become a payment partner with us</a></li>
+                </ul>
+            </div>
+
+            
+            <div class="f-col">
+                <h4>AliExpress Multi-Language Sites</h4>
+                <p>Russian, Portuguese, Spanish, French, German, Italian, Dutch, Turkish, Thai, Arabic, Hebrew, Polish</p>
+                
+                <h4 class="mt-20">Alibaba Group</h4>
+                <p>Alibaba Group Website, AliExpress, Alimama, Alipay, Fliggy, Alibaba Cloud, Alibaba International, AliTelecom, DingTalk, Juhuasuan, Taobao Marketplace, Tmall, Xiami, YunOS, 1688</p>
+            </div>
+
+            
+            <div class="f-col">
+                <h4>Category</h4>
+                <p>Product, Promotion, Low Price, <span class="highlight">Great Value</span>, Reviews, Wiki, Blog, Market Price, China Brands</p>
+            </div>
+        </div>
+    </div>
+
+ 
+    <div class="footer-bottom">
+        <div class="footer-container">
+            <p>Intellectual Property Protection - Privacy Policy - Sitemap - Terms of Use - Information for EU consumers - Legal Information/Imprint - User Information Legal Enquiry Guide © 2010-2025 AliExpress.com. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+</body>
+</html>
